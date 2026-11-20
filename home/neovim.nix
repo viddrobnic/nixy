@@ -36,6 +36,7 @@
       nil
       djlint
       defaultBeam.elixir-ls
+      svelte-language-server
     ];
   };
 }
