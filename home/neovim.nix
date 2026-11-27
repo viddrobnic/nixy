@@ -35,7 +35,6 @@
       yaml-language-server
       nil
       djlint
-      defaultBeam.elixir-ls
       svelte-language-server
     ];
   };

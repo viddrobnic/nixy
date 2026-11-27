@@ -14,9 +14,6 @@
     nodejs_26
     bun
 
-    defaultBeam.erlang
-    defaultBeam.elixir
-
     vscode-extensions.vadimcn.vscode-lldb.adapter
     wrangler
   ];

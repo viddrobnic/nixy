@@ -1,11 +1,5 @@
 { ... }:
 {
-  nixpkgs.overlays = [
-    (final: prev: {
-      defaultBeam = prev.beam29Packages;
-    })
-  ];
-
   imports = [
     ./cli.nix
     ./shell.nix
