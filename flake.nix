@@ -8,15 +8,12 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    llm-agents.url = "github:numtide/llm-agents.nix";
   };
 
   outputs =
     {
       nixpkgs,
       home-manager,
-      llm-agents,
       ...
     }:
     let
@@ -24,11 +21,6 @@
       systemDarwin = "aarch64-darwin";
 
       forAllSystems = nixpkgs.lib.genAttrs nixpkgs.lib.systems.flakeExposed;
-
-      homeModule = {
-        imports = [ ./home ];
-        nixpkgs.overlays = [ llm-agents.overlays.shared-nixpkgs ];
-      };
 
       makeHome =
         {
@@ -56,7 +48,7 @@
               }
             )
 
-            homeModule
+            ./home
           ];
         };
     in
@@ -68,7 +60,7 @@
           ;
       };
 
-      homeManagerModules.default = homeModule;
+      homeManagerModules.default = ./home;
 
       homeConfigurations = {
         linux = makeHome {
