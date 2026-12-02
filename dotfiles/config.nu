@@ -1,6 +1,7 @@
 use std/util "path add"
 
 $env.config.show_banner = false
+$env.config.status_line.enable = false
 
 path add "~/Qt/6.11.1/macos/bin"
 
